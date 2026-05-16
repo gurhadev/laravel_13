@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid,SquarePen,BookOpenText } from 'lucide-react';
+import { BookOpen, FolderGit2, LayoutGrid,BookOpenText } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -14,7 +14,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
-import { edit, index } from '@/routes/custom-page';
+import { index } from '@/routes/custom-page';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
@@ -26,11 +26,7 @@ const mainNavItems: NavItem[] = [
         title: 'Custom Page',
         href: index(),
         icon: BookOpenText ,
-    },{
-        title: 'Custom Page Edit',
-        href: edit(),
-        icon: SquarePen ,
-    },
+    }
 ];
 
 const footerNavItems: NavItem[] = [

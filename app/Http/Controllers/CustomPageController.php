@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\CustomEvent;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use App\Models\Custom;
+use Illuminate\Support\Facades\Auth;
 
 class CustomPageController extends Controller
 {
@@ -19,10 +21,12 @@ class CustomPageController extends Controller
             'title' => 'required|string|max:255',
             'content' => 'required|string',
         ]);
+        
+        $custom = Custom::create($request->only(['user_id','title', 'content']));
 
-        Custom::create($request->only(['title', 'content']));
-
-        return redirect()->route('custom-page.index')->with('success', 'Custom page created successfully!');
+        CustomEvent::dispatch($custom->id);
+  
+        return redirect()->route('custom-page.index',["id" => $custom->id,"user_id" => Auth::user()->id])->with('success', 'Custom page created successfully!');
     }
     public function edit(string $id)
     {

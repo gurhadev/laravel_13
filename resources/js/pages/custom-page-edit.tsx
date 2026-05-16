@@ -1,31 +1,33 @@
-import { Head,useForm } from '@inertiajs/react';
+import { Head, useForm } from '@inertiajs/react';
 import { edit, update } from '@/routes/custom-page';
 import { useState } from 'react';
 
 export default function CustomPage({ custom }: { custom: { id: string, title: string, content: string } }) {
-     const [isSuccess, setIsSuccess] = useState<boolean>(false);
-        const { setData, data, submit, errors, } = useForm({
-            title: custom.title,
-            content: custom.content,
+    const [isSuccess, setIsSuccess] = useState<boolean>(false);
+    const { setData, data, submit, errors, } = useForm({
+        title: custom.title,
+        content: custom.content,
+    });
+
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        console.log(data);
+        submit(update(custom.id), {
+            onSuccess: () => {
+                setIsSuccess(true);
+                setData({
+                    title: data.title,
+                    content: data.content,
+                });
+            }
         });
+    };
+
+    if (errors.content && errors.title) {
+        console.log(errors);
+    }
+
     
-        const handleSubmit = (e: React.FormEvent) => {
-            e.preventDefault();
-            console.log(data);
-            submit(update(custom.id), {
-                onSuccess: () => {
-                    setIsSuccess(true);
-                    setData({
-                        title: data.title,
-                        content: data.content,
-                    });
-                }
-            });
-        };
-    
-        if (errors.content && errors.title) {
-            console.log(errors);
-        }
 
     return (
         <>
@@ -59,7 +61,7 @@ CustomPage.layout = {
     breadcrumbs: [
         {
             title: 'Custom Page Edit',
-            href: edit(),
+            href: edit(1),
         },
     ],
 };
